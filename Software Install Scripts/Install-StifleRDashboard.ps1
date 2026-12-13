@@ -8,11 +8,12 @@
     directory for the dashboard.
 .NOTES
     Author: Mike Terrill/2Pint Software
-    Date: January 6, 2026
-    Version: 26.01.06
+    Date: December 13, 2026
+    Version: 26.12.13
     Requires: Administrative privileges, 64-bit Windows
 
     Version history:
+    26.12.13: Removed IIS Virtual Directory
     26.01.06: Fixed the domain check
     25.08.04: Initial release
 #>
@@ -38,10 +39,6 @@ write-host "Using the following install commands: $arguments" #uncomment this li
 
 # Install the StifleR Dashboard
 start-process "msiexec.exe" -arg $arguments -Wait
-
-# Create the StifleR Dashboard IIS Virtual Directory
-Import-Module WebAdministration
-New-WebVirtualDirectory -Site "Default Web Site" -Name "StifleRDashboard" -PhysicalPath 'C:\Program Files\2Pint Software\StifleR Dashboards\Dashboard Files'
 
 # Accessing server locally with fqdn can cause authentication prompt loop on workgroup server
 $partofdomain = (Get-CimInstance -ClassName Win32_ComputerSystem).PartOfDomain
